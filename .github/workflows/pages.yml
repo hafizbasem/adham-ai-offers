@@ -32,7 +32,8 @@ jobs:
               assert bad not in raw, f"ZERO_MASK_VIOLATION: {bad}"
           data = json.loads(raw)
           assert data.get("zero_masking") is True
-          print(f"OK: {len(data.get(\"offers\", []))} offers, 0 masking")
+          n = len(data.get("offers", []))
+          print("OK:", n, "offers, 0 masking")
           '
       - name: Setup Pages
         uses: actions/configure-pages@v5

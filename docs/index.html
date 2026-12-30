@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ADHAM AI AGENT — أرشيف عروض العمرة والحج</title>
+  <meta name="description" content="بوابة أرشيف عروض الطيران والفنادق وبرامج العمرة والحج — وكيل الذكاء الاصطناعي" />
+  <meta name="theme-color" content="#0f5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="عروض أدهم AI" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🤖</div>
+      <div>
+        <h1>عروض أدهم · ADHAM AI</h1>
+        <p id="syncMeta" class="meta-sub">جاري تحميل الأرشيف...</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button id="btnFontUp" class="ctrl-btn" aria-label="تكبير الخط" title="تكبير الخط">+أ</button>
+      <button id="btnFontDown" class="ctrl-btn" aria-label="تصغير الخط" title="تصغير الخط">-أ</button>
+      <button id="btnTheme" class="ctrl-btn" aria-label="الوضع الليلي" title="تبديل المظهر">🌙</button>
+      <button id="btnRefresh" class="ctrl-btn" aria-label="تحديث" title="تحديث">🔄</button>
+    </div>
+  </header>
+
+  <section class="search-wrap">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="ابحث: المدينة، قيصري، أنقرة، دميربي، باشارير، يناير..." autocomplete="off" />
+      <button id="btnVoice" class="voice-btn" aria-label="بحث بالصوت">🎙️ تحدث</button>
+    </div>
+    <div id="voiceBanner" class="voice-banner hidden"></div>
+    <div class="chips" id="quickChips">
+      <button class="chip active" data-chip="">الكل</button>
+      <button class="chip" data-chip="المدينة">🕌 المدينة</button>
+      <button class="chip" data-chip="مكة">🕋 مكة</button>
+      <button class="chip" data-chip="أنقرة">✈️ أنقرة</button>
+      <button class="chip" data-chip="صبيحة">✈️ صبيحة</button>
+      <button class="chip" data-chip="قيصري">✈️ قيصري</button>
+      <button class="chip" data-chip="قنديل">🌟 القنديل</button>
+      <button class="chip" data-chip="2027-01">📅 يناير 2027</button>
+    </div>
+  </section>
+
+  <section class="kpi-strip" id="kpiStrip"></section>
+
+  <main id="mainContent" class="main-content" aria-live="polite"></main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lbClose" class="lb-close">✕ إغلاق</button>
+    <img id="lbImg" alt="صورة العرض الأصلية" />
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <nav class="bottom-nav" aria-label="الأقسام">
+    <button class="nav-btn active" data-tab="all"><span>📋</span><small>العروض</small></button>
+    <button class="nav-btn" data-tab="flight"><span>✈️</span><small>طيران</small></button>
+    <button class="nav-btn" data-tab="hotel"><span>🏨</span><small>فنادق</small></button>
+    <button class="nav-btn" data-tab="companies"><span>🏢</span><small>الشركات</small></button>
+    <button class="nav-btn" data-tab="compare"><span>⚖️</span><small>مقارنة</small></button>
+  </nav>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

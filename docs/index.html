@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ADHAM AI AGENT — أرشيف عروض العمرة والحج</title>
-  <meta name="description" content="بوابة أرشيف عروض الطيران والفنادق وبرامج العمرة والحج — وكيل الذكاء الاصطناعي" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>عروض أدهم · ADHAM AI PORTAL v7.0 — أرشيف عروض مكة والمدينة</title>
+  <meta name="description" content="بوابة أرشيف عروض فنادق مكة والمدينة — جدول إكسل مجمّع حسب الفندق، PDF، تصفية تلقائية للمنتهي" />
+  <meta name="theme-color" content="#0b4635" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="عروض أدهم AI" />
@@ -14,20 +14,27 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=70" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">🤖</div>
+      <div class="brand-icon">🕋</div>
       <div>
-        <h1>عروض أدهم · ADHAM AI</h1>
-        <p id="syncMeta" class="meta-sub">جاري تحميل الأرشيف...</p>
+        <h1>عروض أدهم · ADHAM AI <span class="ver-pill">v7.0 PRO</span></h1>
+        <p id="syncMeta" class="meta-sub">جاري تحميل الأرشيف الحي...</p>
       </div>
     </div>
     <div class="top-controls">
-      <button id="btnViewMode" class="ctrl-btn" aria-label="عرض جدول أو بطاقات" title="تبديل جدول / بطاقات">📊</button>
+      <a class="export-btn xls" href="./exports/ADHAM-Offers-Latest.xlsx" download title="تحميل ملف إكسل 6 صفحات">📊 Excel</a>
+      <a class="export-btn pdf" href="./exports/ADHAM-Catalog-Latest.pdf" target="_blank" rel="noopener" title="فتح أو تحميل كتالوج PDF">📄 PDF</a>
+      <select id="selCurrency" class="ctrl-select" aria-label="العملة">
+        <option value="SAR">🇸🇦 ريال</option>
+        <option value="USD">🇺🇸 دولار</option>
+        <option value="TRY">🇹🇷 ليرة</option>
+        <option value="EGP">🇪🇬 جنيه</option>
+      </select>
       <button id="btnFontUp" class="ctrl-btn" aria-label="تكبير الخط" title="تكبير الخط">+أ</button>
       <button id="btnFontDown" class="ctrl-btn" aria-label="تصغير الخط" title="تصغير الخط">-أ</button>
       <button id="btnTheme" class="ctrl-btn" aria-label="الوضع الليلي" title="تبديل المظهر">🌙</button>
@@ -37,18 +44,50 @@
 
   <section class="search-wrap">
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="ابحث: المدينة، قيصري، أنقرة، دميربي، باشارير، يناير..." autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="ابحث باسم الفندق أو الشركة: فوكو، الصفوة، مناسك البيت، كدي تاور، الأمان العربية، مدرار، طارق السيد، رمضان..." autocomplete="off" />
       <button id="btnVoice" class="voice-btn" aria-label="بحث بالصوت">🎙️ تحدث</button>
     </div>
     <div id="voiceBanner" class="voice-banner hidden"></div>
+
+    <div class="view-switcher" role="tablist" aria-label="طريقة العرض">
+      <button class="vmode-btn active" data-vmode="grouped">🏨 مجمّع حسب الفندق (إكسل)</button>
+      <button class="vmode-btn" data-vmode="cards">🃏 بطاقات تفصيلية</button>
+      <button class="vmode-btn" data-vmode="table">📊 جدول إكسل كامل</button>
+      <button id="btnExportCsv" class="vmode-btn csv-btn" title="تصدير نتائج البحث الحالية لإكسل">⬇️ تصدير الفلتر CSV</button>
+    </div>
+
+    <div class="filter-bar">
+      <select id="fCity" class="f-sel" aria-label="المدينة">
+        <option value="">📍 كل المدن</option>
+        <option value="مكة">🕋 مكة المكرمة</option>
+        <option value="المدينة">🕌 المدينة المنورة</option>
+      </select>
+      <select id="fDist" class="f-sel" aria-label="المسافة للحرم">
+        <option value="">🚶 كل المسافات</option>
+        <option value="250">⭐ قريب جداً (≤250م)</option>
+        <option value="1200">🕌 قريب (≤1.2كم)</option>
+        <option value="3500">🚌 شامل نقل (≤3.5كم)</option>
+      </select>
+      <select id="fCompany" class="f-sel" aria-label="الشركة">
+        <option value="">🏢 كل الشركات</option>
+      </select>
+      <select id="fSort" class="f-sel" aria-label="الترتيب">
+        <option value="hotel">🏨 حسب الفندق (الأرخص أولاً)</option>
+        <option value="price_asc">💰 الأرخص سعراً</option>
+        <option value="dist_asc">📍 الأقرب للحرم</option>
+        <option value="newest">🕒 الأحدث إضافة</option>
+      </select>
+    </div>
+
     <div class="chips" id="quickChips">
-      <button class="chip active" data-chip="">الكل</button>
-      <button class="chip" data-chip="مكة">🕋 مكة</button>
-      <button class="chip" data-chip="المدينة">🕌 المدينة</button>
-      <button class="chip" data-chip="رمضان">🌙 رمضان</button>
+      <button class="chip active" data-chip="">الكل (النشط)</button>
+      <button class="chip" data-chip="رمضان">🌙 رمضان 1448هـ</button>
+      <button class="chip" data-chip="العشر الأواخر">✨ العشر الأواخر</button>
+      <button class="chip" data-chip="يناير">📅 يناير 2027</button>
+      <button class="chip" data-chip="مكة">🕋 مكة المكرمة</button>
+      <button class="chip" data-chip="المدينة">🕌 المدينة المنورة</button>
       <button class="chip" data-chip="مدرار">🏢 مدرار</button>
-      <button class="chip" data-chip="الصفوة">⭐ الصفوة</button>
-      <button class="chip" data-chip="2027-01">📅 يناير 2027</button>
+      <button class="chip" data-chip="طارق السيد">🏢 طارق السيد</button>
     </div>
   </section>
 
@@ -57,20 +96,20 @@
   <main id="mainContent" class="main-content" aria-live="polite"></main>
 
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
-    <button id="lbClose" class="lb-close">✕ إغلاق</button>
+    <button id="lbClose" class="lb-close">✕ إغلاق الصورة</button>
     <img id="lbImg" alt="صورة العرض الأصلية" />
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
   <nav class="bottom-nav" aria-label="الأقسام">
-    <button class="nav-btn active" data-tab="all"><span>📋</span><small>العروض</small></button>
-    <button class="nav-btn" data-tab="flight"><span>✈️</span><small>طيران</small></button>
-    <button class="nav-btn" data-tab="hotel"><span>🏨</span><small>فنادق</small></button>
+    <button class="nav-btn active" data-tab="active"><span>🏨</span><small>العروض النشطة</small></button>
     <button class="nav-btn" data-tab="companies"><span>🏢</span><small>الشركات</small></button>
     <button class="nav-btn" data-tab="compare"><span>⚖️</span><small>مقارنة</small></button>
+    <button class="nav-btn" data-tab="exports"><span>📊</span><small>Excel & PDF</small></button>
+    <button class="nav-btn" data-tab="expired"><span>🗄️</span><small>المنتهية</small></button>
   </nav>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=70" defer></script>
 </body>
 </html>

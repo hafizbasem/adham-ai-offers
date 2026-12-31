@@ -13,6 +13,7 @@
     compareIds: [],
     fontPx: parseInt(localStorage.getItem("adham_font_px") || "19", 10),
     dark: localStorage.getItem("adham_dark") === "1",
+    viewMode: localStorage.getItem("adham_view_mode") || "cards",
   };
 
   let arVoice = null;
@@ -23,6 +24,8 @@
     document.documentElement.style.setProperty("--base-size", `${state.fontPx}px`);
     document.body.classList.toggle("dark", state.dark);
     document.getElementById("btnTheme").textContent = state.dark ? "☀️" : "🌙";
+    const vb = document.getElementById("btnViewMode");
+    if (vb) vb.textContent = state.viewMode === "table" ? "🃏" : "📊";
   }
 
   function showToast(msg) {
@@ -193,10 +196,76 @@
     return (phone || "").replace(/[^\d]/g, "");
   }
 
+  function splitPhones(raw) {
+    return String(raw || "")
+      .split(/[\/|,،]+/)
+      .map((s) => s.trim())
+      .filter((s) => waDigits(s).length >= 8);
+  }
+
+  function phoneFlag(raw) {
+    const d = waDigits(raw);
+    if (d.startsWith("20")) return "🇪🇬";
+    if (d.startsWith("966")) return "🇸🇦";
+    if (d.startsWith("90")) return "🇹🇷";
+    if (d.startsWith("971")) return "🇦🇪";
+    if (d.startsWith("962")) return "🇯🇴";
+    if (d.startsWith("965")) return "🇰🇼";
+    return "📞";
+  }
+
+  function fmtPrice(amt, cur) {
+    if (!amt) return "";
+    const num = Number(amt).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    const cMap = { SAR: "ريال سعودي", USD: "دولار", TRY: "ليرة تركية", EUR: "يورو" };
+    return `${num} ${cMap[(cur || "").toUpperCase()] || cur || ""}`.trim();
+  }
+
+  function renderTableView(list) {
+    return `
+      <div class="table-card">
+        <table class="offers-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>🏨 الفندق / العرض</th>
+              <th>🏢 العارض</th>
+              <th>📅 الفترة</th>
+              <th>💰 السعر</th>
+              <th>📞 التواصل</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map((o) => {
+              const phones = splitPhones(o.phone);
+              const period = o.date_from && o.date_to
+                ? `<bdi dir="ltr">${esc(o.date_from)}</bdi> ⬅️ <bdi dir="ltr">${esc(o.date_to)}</bdi>`
+                : (o.title_ar && o.title_ar.includes("رمضان") ? "رمضان 1448هـ" : "حسب التوافر");
+              const price = o.price_amount ? `<strong>${esc(fmtPrice(o.price_amount, o.price_currency))}</strong>` : esc(o.price_note || "عند الاستفسار");
+              const pHtml = phones.length
+                ? phones.map((p) => `<div style="margin-bottom:4px">${phoneFlag(p)} <bdi dir="ltr">${esc(p)}</bdi> <a class="mini-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(waDigits(p))}">💬</a></div>`).join("")
+                : "غير مذكور";
+              return `
+                <tr id="${esc(o.id)}">
+                  <td><strong><bdi dir="ltr">#${esc(o.id)}</bdi></strong></td>
+                  <td><strong>${esc(o.airline_or_hotel || o.title_ar)}</strong>${o.hotel_zone ? `<div style="font-size:0.75rem;color:var(--muted)">${esc(o.hotel_zone)}</div>` : ""}</td>
+                  <td>${esc(o.company_name || "غير مذكور")}</td>
+                  <td>${period}</td>
+                  <td>${price}</td>
+                  <td>${pHtml}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
   function renderOfferCard(o) {
     const inCompare = state.compareIds.includes(o.id);
-    const phoneClean = cleanTel(o.phone);
-    const waNum = waDigits(o.phone);
+    const phoneList = splitPhones(o.phone);
+    const firstPhone = phoneList[0] || "";
+    const phoneClean = cleanTel(firstPhone);
+    const waNum = waDigits(firstPhone);
     const negMsg = encodeURIComponent(`السلام عليكم ${o.company_name || ""}، نحن شركة ASKA Yolculuk Turizm ونهتم بعرضكم (${o.title_ar || o.airline_or_hotel} · ${o.date_from || ""}). نرجو تزويدنا بأفضل سعر صافي (B2B) والتوفر الحالي.`);
     const shareMsg = encodeURIComponent(formatShareText(o));
 
@@ -213,10 +282,10 @@
       : "";
 
     const priceHtml = o.price_amount
-      ? `<bdi dir="ltr">${esc(o.price_amount)} ${esc(o.price_currency)}</bdi> ${o.meal_plan ? `· ${esc(o.meal_plan)}` : ""}`
+      ? `<strong>${esc(fmtPrice(o.price_amount, o.price_currency))}</strong> ${o.price_note ? `· ${esc(o.price_note)}` : ""}`
       : (o.price_quad || o.price_triple || o.price_double
           ? `رباعي: ${o.price_quad || "-"} | ثلاثي: ${o.price_triple || "-"} | ثنائي: ${o.price_double || "-"} (${esc(o.price_currency)})`
-          : esc(o.price_note || "غير مذكور في الصورة"));
+          : esc(o.price_note || "غير مذكور في الإعلان (عند الاستفسار)"));
 
     const imgHtml = o.image_webp_mobile
       ? `<img class="poster-thumb" loading="lazy" src="./${esc(o.image_webp_mobile)}" data-hd="./${esc(o.image_webp_hd || o.image_webp_mobile)}" alt="${esc(o.title_ar)}" />`
@@ -240,7 +309,7 @@
           ${o.date_from && o.date_to ? `<div class="field-row"><span class="field-label">📅 الفترة:</span> <bdi dir="ltr">${esc(o.date_from)}</bdi> ⬅️ <bdi dir="ltr">${esc(o.date_to)}</bdi>${o.nights ? ` (${o.nights} ليلة)` : ""}</div>` : ""}
           ${o.seats_or_rooms ? `<div class="field-row"><span class="field-label">🪑 المتاح:</span> ${esc(o.seats_or_rooms)} ${o.booked_units ? `· محجوز: ${o.booked_units}` : ""}</div>` : ""}
           <div class="field-row"><span class="field-label">💰 السعر:</span> ${priceHtml}</div>
-          ${o.phone ? `<div class="field-row"><span class="field-label">📞 رقم التواصل:</span> <bdi dir="ltr">${esc(o.phone)}</bdi></div>` : ""}
+          ${phoneList.length ? `<div class="field-row"><span class="field-label">📞 التواصل:</span><div class="phone-chip-row">${phoneList.map((p) => `<a class="mini-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(waDigits(p))}">${phoneFlag(p)} <bdi dir="ltr">${esc(p)}</bdi></a>`).join("")}</div></div>` : ""}
         </div>
 
         ${itemsHtml}
@@ -343,7 +412,7 @@
       main.innerHTML = `<div class="offer-card">لا توجد نتائج مطابقة للبحث — جرب كلمة أخرى أو اضغط "الكل".</div>`;
       return;
     }
-    main.innerHTML = list.map(renderOfferCard).join("");
+    main.innerHTML = state.viewMode === "table" ? renderTableView(list) : list.map(renderOfferCard).join("");
 
     // Handle deep link hash (#AD-001)
     const hashId = location.hash.replace(/^#/, "");
@@ -407,6 +476,8 @@
   document.getElementById("btnFontUp").onclick = () => { state.fontPx = Math.min(26, state.fontPx + 2); localStorage.setItem("adham_font_px", state.fontPx); applyPrefs(); };
   document.getElementById("btnFontDown").onclick = () => { state.fontPx = Math.max(15, state.fontPx - 2); localStorage.setItem("adham_font_px", state.fontPx); applyPrefs(); };
   document.getElementById("btnTheme").onclick = () => { state.dark = !state.dark; localStorage.setItem("adham_dark", state.dark ? "1" : "0"); applyPrefs(); };
+  const btnViewMode = document.getElementById("btnViewMode");
+  if (btnViewMode) btnViewMode.onclick = () => { state.viewMode = state.viewMode === "table" ? "cards" : "table"; localStorage.setItem("adham_view_mode", state.viewMode); render(); showToast(state.viewMode === "table" ? "📊 عرض الجدول" : "🃏 عرض البطاقات"); };
   document.getElementById("btnRefresh").onclick = () => loadData(true);
   document.getElementById("btnVoice").onclick = startVoiceSearch;
   document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value; render(); });

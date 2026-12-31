@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "generated_at": "2026-12-31T20:00:56.918143+00:00",
-  "updated_at": "2026-12-31T20:00:56.918143+00:00",
+  "generated_at": "2026-12-31T22:05:40.445083+00:00",
+  "updated_at": "2026-12-31T22:05:40.445083+00:00",
   "zero_masking": true,
   "zero_pin": true,
   "real_group_offers_only": true,
@@ -56,12 +56,12 @@
       "pdf_url": "./exports/AD-001.pdf",
       "pdf_client_url": "./exports/AD-001-client.pdf",
       "created_at": "2026-12-30T22:00:08.600880400+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
       "price_history": [
         {
-          "id": 20,
+          "id": 50,
           "offer_id": "AD-001",
           "old_price": 870.0,
           "new_price": 870.0,
@@ -69,9 +69,16 @@
           "old_seats": "",
           "new_seats": "",
           "changed_by": "",
-          "changed_at": "2026-12-31T20:00:56.918143+00:00"
+          "changed_at": "2026-12-31T22:05:40.445083+00:00"
         }
-      ]
+      ],
+      "arbitrage_signal": "HOT_ARBITRAGE",
+      "arbitrage_delta_pct": -90.3,
+      "market_median_sar": 9000.0,
+      "supplier_trust_grade": "A+",
+      "supplier_trust_score": 100.0,
+      "wa_me_inquiry_url": "https://wa.me/201117254399201041676680?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D8%A7%D9%84%D8%B5%D9%81%D9%88%D8%A9%203%20%28Al%20Safwah%20Tower%203%29%20%282027-01-01%20-%202027-01-05%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:شركة مدرار (Medrar)\nORG:شركة مدرار (Medrar)\nTEL;TYPE=CELL:+20 111 725 4399 / +20 104 167 6680\nNOTE:ADHAM Offer AD-001 - فندق الصفوة 3 (Al Safwah Tower 3)\nEND:VCARD"
     },
     {
       "id": "AD-002",
@@ -107,12 +114,12 @@
       "pdf_url": "./exports/AD-002.pdf",
       "pdf_client_url": "./exports/AD-002-client.pdf",
       "created_at": "2026-12-30T22:00:08.702931100+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
       "price_history": [
         {
-          "id": 21,
+          "id": 51,
           "offer_id": "AD-002",
           "old_price": 10350.0,
           "new_price": 10350.0,
@@ -120,9 +127,16 @@
           "old_seats": "",
           "new_seats": "",
           "changed_by": "",
-          "changed_at": "2026-12-31T20:00:56.918143+00:00"
+          "changed_at": "2026-12-31T22:05:40.445083+00:00"
         }
-      ]
+      ],
+      "arbitrage_signal": "MARKET_FAIR",
+      "arbitrage_delta_pct": 15.0,
+      "market_median_sar": 9000.0,
+      "supplier_trust_grade": "A+",
+      "supplier_trust_score": 100.0,
+      "wa_me_inquiry_url": "https://wa.me/201117254399201041676680?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%81%D9%88%D9%83%D9%88%20%D9%85%D9%83%D8%A9%20%28voco%20Makkah%20by%20IHG%29%20%282027-02-27%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:شركة مدرار (Medrar)\nORG:شركة مدرار (Medrar)\nTEL;TYPE=CELL:+20 111 725 4399 / +20 104 167 6680\nNOTE:ADHAM Offer AD-002 - فندق فوكو مكة (voco Makkah by IHG)\nEND:VCARD"
     },
     {
       "id": "AD-003",
@@ -158,10 +172,14 @@
       "pdf_url": "./exports/AD-003.pdf",
       "pdf_client_url": "./exports/AD-003-client.pdf",
       "created_at": "2026-12-30T22:00:08.755051600+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 70.0,
+      "wa_me_inquiry_url": "https://wa.me/966579804243?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%85%D9%83%D8%A7%D8%B1%D9%85%20%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D8%A9%20%28Makarim%20Al%20Hijrah%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:شركة ابن عباس\nORG:شركة ابن عباس\nTEL;TYPE=CELL:+966 57 980 4243\nNOTE:ADHAM Offer AD-003 - فندق مكارم الهجرة (Makarim Al Hijrah)\nEND:VCARD"
     },
     {
       "id": "AD-004",
@@ -197,10 +215,10 @@
       "pdf_url": "./exports/AD-004.pdf",
       "pdf_client_url": "./exports/AD-004-client.pdf",
       "created_at": "2026-12-30T22:00:08.813089600+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [
         {
-          "id": 63,
+          "id": 165,
           "offer_id": "AD-004",
           "label": "ندى أجياد",
           "origin": "",
@@ -216,7 +234,7 @@
           "notes": "منطقة أجياد · تواصل للاستفسار"
         },
         {
-          "id": 64,
+          "id": 166,
           "offer_id": "AD-004",
           "label": "الماسة الأيام",
           "origin": "",
@@ -232,7 +250,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 65,
+          "id": 167,
           "offer_id": "AD-004",
           "label": "سرايا المسك",
           "origin": "",
@@ -248,7 +266,7 @@
           "notes": "شارع إبراهيم الخليل · تواصل للاستفسار"
         },
         {
-          "id": 66,
+          "id": 168,
           "offer_id": "AD-004",
           "label": "آفاق السد",
           "origin": "",
@@ -264,7 +282,7 @@
           "notes": "منطقة أجياد السد · تواصل للاستفسار"
         },
         {
-          "id": 67,
+          "id": 169,
           "offer_id": "AD-004",
           "label": "الفرسان",
           "origin": "",
@@ -280,7 +298,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 68,
+          "id": 170,
           "offer_id": "AD-004",
           "label": "وردة الصلاح",
           "origin": "",
@@ -296,7 +314,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 69,
+          "id": 171,
           "offer_id": "AD-004",
           "label": "المتحدون",
           "origin": "",
@@ -314,7 +332,7 @@
       ],
       "items": [
         {
-          "id": 63,
+          "id": 165,
           "offer_id": "AD-004",
           "label": "ندى أجياد",
           "origin": "",
@@ -330,7 +348,7 @@
           "notes": "منطقة أجياد · تواصل للاستفسار"
         },
         {
-          "id": 64,
+          "id": 166,
           "offer_id": "AD-004",
           "label": "الماسة الأيام",
           "origin": "",
@@ -346,7 +364,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 65,
+          "id": 167,
           "offer_id": "AD-004",
           "label": "سرايا المسك",
           "origin": "",
@@ -362,7 +380,7 @@
           "notes": "شارع إبراهيم الخليل · تواصل للاستفسار"
         },
         {
-          "id": 66,
+          "id": 168,
           "offer_id": "AD-004",
           "label": "آفاق السد",
           "origin": "",
@@ -378,7 +396,7 @@
           "notes": "منطقة أجياد السد · تواصل للاستفسار"
         },
         {
-          "id": 67,
+          "id": 169,
           "offer_id": "AD-004",
           "label": "الفرسان",
           "origin": "",
@@ -394,7 +412,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 68,
+          "id": 170,
           "offer_id": "AD-004",
           "label": "وردة الصلاح",
           "origin": "",
@@ -410,7 +428,7 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         },
         {
-          "id": 69,
+          "id": 171,
           "offer_id": "AD-004",
           "label": "المتحدون",
           "origin": "",
@@ -426,7 +444,11 @@
           "notes": "مكة المكرمة · تواصل للاستفسار"
         }
       ],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "Dikkat",
+      "supplier_trust_score": 50.0,
+      "wa_me_inquiry_url": "https://wa.me/966549449501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%207%20%D9%81%D9%86%D8%A7%D8%AF%D9%82%20%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%E2%80%94%20%D9%85%D9%83%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%20%28%20-%20%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:مورّد فنادق مكة (عبر واتساب)\nORG:مورّد فنادق مكة (عبر واتساب)\nTEL;TYPE=CELL:+966 54 944 9501\nNOTE:ADHAM Offer AD-004 - قائمة 7 فنادق متاحة — مكة المكرمة\nEND:VCARD"
     },
     {
       "id": "AD-005",
@@ -462,10 +484,10 @@
       "pdf_url": "./exports/AD-005.pdf",
       "pdf_client_url": "./exports/AD-005-client.pdf",
       "created_at": "2026-12-31T05:42:09.621380200+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [
         {
-          "id": 70,
+          "id": 172,
           "offer_id": "AD-005",
           "label": "الفترة الأولى (10–16 يناير)",
           "origin": "",
@@ -481,7 +503,7 @@
           "notes": "سعر الغرفة الليلية — 950 ريال/ليلة"
         },
         {
-          "id": 71,
+          "id": 173,
           "offer_id": "AD-005",
           "label": "الفترة الثانية (17–23 يناير)",
           "origin": "",
@@ -499,7 +521,7 @@
       ],
       "items": [
         {
-          "id": 70,
+          "id": 172,
           "offer_id": "AD-005",
           "label": "الفترة الأولى (10–16 يناير)",
           "origin": "",
@@ -515,7 +537,7 @@
           "notes": "سعر الغرفة الليلية — 950 ريال/ليلة"
         },
         {
-          "id": 71,
+          "id": 173,
           "offer_id": "AD-005",
           "label": "الفترة الثانية (17–23 يناير)",
           "origin": "",
@@ -533,7 +555,7 @@
       ],
       "price_history": [
         {
-          "id": 22,
+          "id": 52,
           "offer_id": "AD-005",
           "old_price": 950.0,
           "new_price": 950.0,
@@ -541,9 +563,16 @@
           "old_seats": "",
           "new_seats": "",
           "changed_by": "",
-          "changed_at": "2026-12-31T20:00:56.918143+00:00"
+          "changed_at": "2026-12-31T22:05:40.445083+00:00"
         }
-      ]
+      ],
+      "arbitrage_signal": "HOT_ARBITRAGE",
+      "arbitrage_delta_pct": -89.4,
+      "market_median_sar": 9000.0,
+      "supplier_trust_grade": "A+",
+      "supplier_trust_score": 100.0,
+      "wa_me_inquiry_url": "https://wa.me/905305414981?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%84%D9%88%20%D9%85%D9%8A%D8%B1%D9%8A%D8%AF%D9%8A%D8%A7%D9%86%20%D9%85%D9%83%D8%A9%20%28Le%20M%C3%A9ridien%20Makkah%29%20%282027-01-10%20-%202027-01-23%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:شركة إقليم للسياحة (İKLİM TURİZM)\nORG:شركة إقليم للسياحة (İKLİM TURİZM)\nTEL;TYPE=CELL:+90 530 541 49 81\nNOTE:ADHAM Offer AD-005 - فندق لو ميريديان مكة (Le Méridien Makkah)\nEND:VCARD"
     },
     {
       "id": "AD-006",
@@ -579,10 +608,10 @@
       "pdf_url": "./exports/AD-006.pdf",
       "pdf_client_url": "./exports/AD-006-client.pdf",
       "created_at": "2026-12-31T18:18:18+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [
         {
-          "id": 72,
+          "id": 174,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — شهر رمضان كامل",
           "origin": "",
@@ -598,7 +627,7 @@
           "notes": "إقامة كاملة طوال الشهر"
         },
         {
-          "id": 73,
+          "id": 175,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الأولى",
           "origin": "",
@@ -614,7 +643,7 @@
           "notes": "العشرة الأولى من رمضان"
         },
         {
-          "id": 74,
+          "id": 176,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الثانية",
           "origin": "",
@@ -630,7 +659,7 @@
           "notes": "العشرة الثانية من رمضان"
         },
         {
-          "id": 75,
+          "id": 177,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الأخيرة",
           "origin": "",
@@ -646,7 +675,7 @@
           "notes": "العشرة الأواخر من رمضان"
         },
         {
-          "id": 76,
+          "id": 178,
           "offer_id": "AD-006",
           "label": "سرير فردي — الشهر كامل",
           "origin": "",
@@ -662,7 +691,7 @@
           "notes": "حجز سرير فردي طوال الشهر"
         },
         {
-          "id": 77,
+          "id": 179,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الأولى",
           "origin": "",
@@ -678,7 +707,7 @@
           "notes": "حجز سرير فردي"
         },
         {
-          "id": 78,
+          "id": 180,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الثانية",
           "origin": "",
@@ -694,7 +723,7 @@
           "notes": "حجز سرير فردي"
         },
         {
-          "id": 79,
+          "id": 181,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الأواخر",
           "origin": "",
@@ -712,7 +741,7 @@
       ],
       "items": [
         {
-          "id": 72,
+          "id": 174,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — شهر رمضان كامل",
           "origin": "",
@@ -728,7 +757,7 @@
           "notes": "إقامة كاملة طوال الشهر"
         },
         {
-          "id": 73,
+          "id": 175,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الأولى",
           "origin": "",
@@ -744,7 +773,7 @@
           "notes": "العشرة الأولى من رمضان"
         },
         {
-          "id": 74,
+          "id": 176,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الثانية",
           "origin": "",
@@ -760,7 +789,7 @@
           "notes": "العشرة الثانية من رمضان"
         },
         {
-          "id": 75,
+          "id": 177,
           "offer_id": "AD-006",
           "label": "غرفة كاملة — العشرة الأخيرة",
           "origin": "",
@@ -776,7 +805,7 @@
           "notes": "العشرة الأواخر من رمضان"
         },
         {
-          "id": 76,
+          "id": 178,
           "offer_id": "AD-006",
           "label": "سرير فردي — الشهر كامل",
           "origin": "",
@@ -792,7 +821,7 @@
           "notes": "حجز سرير فردي طوال الشهر"
         },
         {
-          "id": 77,
+          "id": 179,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الأولى",
           "origin": "",
@@ -808,7 +837,7 @@
           "notes": "حجز سرير فردي"
         },
         {
-          "id": 78,
+          "id": 180,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الثانية",
           "origin": "",
@@ -824,7 +853,7 @@
           "notes": "حجز سرير فردي"
         },
         {
-          "id": 79,
+          "id": 181,
           "offer_id": "AD-006",
           "label": "سرير فردي — العشرة الأواخر",
           "origin": "",
@@ -842,7 +871,7 @@
       ],
       "price_history": [
         {
-          "id": 23,
+          "id": 53,
           "offer_id": "AD-006",
           "old_price": 9000.0,
           "new_price": 9000.0,
@@ -850,9 +879,16 @@
           "old_seats": "",
           "new_seats": "",
           "changed_by": "",
-          "changed_at": "2026-12-31T20:00:56.918143+00:00"
+          "changed_at": "2026-12-31T22:05:40.445083+00:00"
         }
-      ]
+      ],
+      "arbitrage_signal": "MARKET_FAIR",
+      "arbitrage_delta_pct": 0.0,
+      "market_median_sar": 9000.0,
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 72.0,
+      "wa_me_inquiry_url": "https://wa.me/201009626905?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%85%D9%86%D8%A7%D8%B3%D9%83%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%28%D9%85%D9%83%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nORG:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nTEL;TYPE=CELL:+20 100 962 6905\nNOTE:ADHAM Offer AD-006 - فندق مناسك البيت (مكة المكرمة)\nEND:VCARD"
     },
     {
       "id": "AD-007",
@@ -888,10 +924,14 @@
       "pdf_url": "./exports/AD-007.pdf",
       "pdf_client_url": "./exports/AD-007-client.pdf",
       "created_at": "2026-12-31T18:18:23+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 72.0,
+      "wa_me_inquiry_url": "https://wa.me/201009626905?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%20%E2%80%94%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B4%D8%A9%20%28%D9%85%D9%83%D8%A9%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nORG:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nTEL;TYPE=CELL:+20 100 962 6905\nNOTE:ADHAM Offer AD-007 - فندق كامل للإيجار — حي الششة (مكة)\nEND:VCARD"
     },
     {
       "id": "AD-008",
@@ -927,10 +967,14 @@
       "pdf_url": "./exports/AD-008.pdf",
       "pdf_client_url": "./exports/AD-008-client.pdf",
       "created_at": "2026-12-31T18:18:26+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 72.0,
+      "wa_me_inquiry_url": "https://wa.me/201009626905?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%28%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29%20%28%20-%20%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nORG:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nTEL;TYPE=CELL:+20 100 962 6905\nNOTE:ADHAM Offer AD-008 - فندق الأمان العربية (المدينة المنورة)\nEND:VCARD"
     },
     {
       "id": "AD-009",
@@ -966,10 +1010,14 @@
       "pdf_url": "./exports/AD-009.pdf",
       "pdf_client_url": "./exports/AD-009-client.pdf",
       "created_at": "2026-12-31T18:18:45+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 72.0,
+      "wa_me_inquiry_url": "https://wa.me/201009626905?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%85%D9%88%D8%B7%D9%86%20%D8%B3%D9%86%D9%88%D8%AF%20%28%D9%85%D9%83%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nORG:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nTEL;TYPE=CELL:+20 100 962 6905\nNOTE:ADHAM Offer AD-009 - فندق موطن سنود (مكة المكرمة)\nEND:VCARD"
     },
     {
       "id": "AD-010",
@@ -1005,10 +1053,14 @@
       "pdf_url": "./exports/AD-010.pdf",
       "pdf_client_url": "./exports/AD-010-client.pdf",
       "created_at": "2026-12-31T18:18:50+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
-      "price_history": []
+      "price_history": [],
+      "supplier_trust_grade": "B",
+      "supplier_trust_score": 72.0,
+      "wa_me_inquiry_url": "https://wa.me/201009626905?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D8%AF%D8%B1%D9%91%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%A7%D8%B1%20%28%D9%85%D9%83%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nORG:طارق السيد لحجوزات فنادق مكة والمدينة (Tarek Elsayed)\nTEL;TYPE=CELL:+20 100 962 6905\nNOTE:ADHAM Offer AD-010 - فندق درّة الأخيار (مكة المكرمة)\nEND:VCARD"
     },
     {
       "id": "AD-011",
@@ -1044,12 +1096,12 @@
       "pdf_url": "./exports/AD-011.pdf",
       "pdf_client_url": "./exports/AD-011-client.pdf",
       "created_at": "2026-12-31T18:18:57+00:00",
-      "updated_at": "2026-12-31T20:00:56.918143+00:00",
+      "updated_at": "2026-12-31T22:05:40.445083+00:00",
       "sub_items": [],
       "items": [],
       "price_history": [
         {
-          "id": 24,
+          "id": 54,
           "offer_id": "AD-011",
           "old_price": 9000.0,
           "new_price": 9000.0,
@@ -1057,9 +1109,16 @@
           "old_seats": "",
           "new_seats": "",
           "changed_by": "",
-          "changed_at": "2026-12-31T20:00:56.918143+00:00"
+          "changed_at": "2026-12-31T22:05:40.445083+00:00"
         }
-      ]
+      ],
+      "arbitrage_signal": "MARKET_FAIR",
+      "arbitrage_delta_pct": 0.0,
+      "market_median_sar": 9000.0,
+      "supplier_trust_grade": "A+",
+      "supplier_trust_score": 100.0,
+      "wa_me_inquiry_url": "https://wa.me/201113602594?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D8%AF%D9%82%20%D9%83%D8%AF%D9%8A%20%D8%AA%D8%A7%D9%88%D8%B1%202%20%28Kudi%20Tower%20Hotel%202%29%20%282027-02-08%20-%202027-03-09%29.",
+      "vcard_text": "BEGIN:VCARD\nVERSION:3.0\nFN:واتساب الأعمال (مصر)\nORG:واتساب الأعمال (مصر)\nTEL;TYPE=CELL:+20 111 360 2594\nNOTE:ADHAM Offer AD-011 - فندق كدي تاور 2 (Kudi Tower Hotel 2)\nEND:VCARD"
     }
   ],
   "companies": [
@@ -1277,5 +1336,13 @@
       "expired_offers": [],
       "min_price_sar": 9000.0
     }
+  ],
+  "portal_version": "8.0.0",
+  "v8_features": [
+    "price_arbitrage_radar",
+    "supplier_trust_grades",
+    "vcard_export",
+    "prefilled_wame_ar",
+    "five_currency_fx"
   ]
 }

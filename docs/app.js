@@ -9,8 +9,8 @@
   const DATA_URL = "./data/offers.json";
   const CACHE_KEY = "adham_ai_offers_cache_v70";
   // Reference FX rates from SAR (1 SAR -> target)
-  const FX = { SAR: 1, USD: 0.2666, TRY: 9.45, EGP: 13.45 };
-  const CUR_LBL = { SAR: "ريال", USD: "$", TRY: "ليرة", EGP: "جنيه" };
+  const FX = { SAR: 1, USD: 0.2666, TRY: 9.65, EGP: 13.45, EUR: 0.246 };
+  const CUR_LBL = { SAR: "ريال", USD: "$", TRY: "ليرة", EGP: "جنيه", EUR: "€" };
   const AR_MONTHS = { "01":"يناير","02":"فبراير","03":"مارس","04":"أبريل","05":"مايو","06":"يونيو","07":"يوليو","08":"أغسطس","09":"سبتمبر","10":"أكتوبر","11":"نوفمبر","12":"ديسمبر" };
 
   let state = {
@@ -251,16 +251,22 @@
                       <td><strong><bdi dir="ltr">#${esc(o.id)}</bdi></strong></td>
                       <td>
                         <strong>${esc(o.company_name)}</strong>
+                        ${o.supplier_trust_grade ? `<span style="display:inline-block;margin-right:4px;padding:1px 6px;border-radius:999px;font-size:0.68rem;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac">ثقة ${esc(o.supplier_trust_grade)}</span>` : ""}
                         ${o.seats_or_rooms ? `<div style="font-size:0.74rem;color:var(--muted)">${esc(o.seats_or_rooms)}</div>` : ""}
                         ${subCount ? `<div style="font-size:0.72rem;color:var(--emerald);font-weight:700">📋 ${subCount} تفاصيل فرعية</div>` : ""}
                       </td>
                       <td>${esc(fmtPeriodAr(o))}${o.nights ? `<div style="font-size:0.74rem;color:var(--muted)">${o.nights} ليلة</div>` : ""}</td>
-                      <td>${priceWithConvHtml(o)}${o.price_note ? `<div style="font-size:0.72rem;color:var(--muted);max-width:220px">${esc(o.price_note.slice(0,85))}</div>` : ""}</td>
-                      <td>${phones.length ? phones.map((p) => `<div style="margin-bottom:4px"><a class="mini-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(waDigits(p))}">${phoneFlag(p)} <bdi dir="ltr">${esc(p)}</bdi></a></div>`).join("") : "—"}</td>
+                      <td>
+                        ${priceWithConvHtml(o)}
+                        ${o.arbitrage_signal === "HOT_ARBITRAGE" ? `<div style="font-size:0.72rem;color:#b45309;font-weight:800">🔥 فرصة سعرية مميزة</div>` : ""}
+                        ${o.price_note ? `<div style="font-size:0.72rem;color:var(--muted);max-width:220px">${esc(o.price_note.slice(0,85))}</div>` : ""}
+                      </td>
+                      <td>${phones.length ? phones.map((p) => `<div style="margin-bottom:4px"><a class="mini-wa" target="_blank" rel="noopener" href="${esc(o.wa_me_inquiry_url || `https://wa.me/${waDigits(p)}`)}">${phoneFlag(p)} <bdi dir="ltr">${esc(p)}</bdi></a></div>`).join("") : "—"}</td>
                       <td>
                         <div style="display:flex;flex-wrap:wrap;gap:4px">
                           <button class="act-btn client" style="min-height:36px;padding:2px 8px;font-size:0.74rem" data-act="copy_client" data-id="${esc(o.id)}" title="نسخ عرض بدون رقم المورد">✨ للعميل</button>
                           <a class="act-btn pdf" style="min-height:36px;padding:2px 8px;font-size:0.74rem" href="${esc(o.pdf_url || `./exports/${o.id}.pdf`)}" target="_blank" rel="noopener">📄 PDF</a>
+                          ${o.vcard_text ? `<a class="act-btn" style="min-height:36px;padding:2px 8px;font-size:0.74rem" href="data:text/vcard;charset=utf-8,${encodeURIComponent(o.vcard_text)}" download="${esc(o.id)}.vcf" title="حفظ رقم الشركة في جهات الاتصال">📇 جهة اتصال</a>` : ""}
                           <button class="act-btn" style="min-height:36px;padding:2px 8px;font-size:0.74rem" data-act="compare" data-id="${esc(o.id)}">${state.compareIds.includes(o.id) ? "✅" : "⚖️"}</button>
                         </div>
                       </td>

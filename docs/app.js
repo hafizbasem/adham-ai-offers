@@ -7,7 +7,7 @@
  */
 (() => {
   const DATA_URL = "./data/offers.json";
-  const CACHE_KEY = "adham_ai_offers_cache_v70";
+  const CACHE_KEY = "adham_ai_offers_cache_v90";
   // Reference FX rates from SAR (1 SAR -> target)
   const FX = { SAR: 1, USD: 0.2666, TRY: 9.65, EGP: 13.45, EUR: 0.246 };
   const CUR_LBL = { SAR: "ريال", USD: "$", TRY: "ليرة", EGP: "جنيه", EUR: "€" };
@@ -254,6 +254,7 @@
                         ${o.supplier_trust_grade ? `<span style="display:inline-block;margin-right:4px;padding:1px 6px;border-radius:999px;font-size:0.68rem;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac">ثقة ${esc(o.supplier_trust_grade)}</span>` : ""}
                         ${o.seats_or_rooms ? `<div style="font-size:0.74rem;color:var(--muted)">${esc(o.seats_or_rooms)}</div>` : ""}
                         ${subCount ? `<div style="font-size:0.72rem;color:var(--emerald);font-weight:700">📋 ${subCount} تفاصيل فرعية</div>` : ""}
+                        ${o.brochure_pdf_url ? `<div style="margin-top:3px"><a href="./${esc(o.brochure_pdf_url)}" target="_blank" rel="noopener" style="font-size:0.74rem;color:#0b4635;font-weight:700;text-decoration:underline">📄 كتيّب الفندق (PDF)</a></div>` : ""}
                       </td>
                       <td>${esc(fmtPeriodAr(o))}${o.nights ? `<div style="font-size:0.74rem;color:var(--muted)">${o.nights} ليلة</div>` : ""}</td>
                       <td>
@@ -478,18 +479,19 @@
 
   async function loadData(force = false) {
     try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached && !force) { state.data = JSON.parse(cached); populateCompanyFilter(); render(); }
       const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
       localStorage.setItem(CACHE_KEY, JSON.stringify(state.data));
       const ts = (state.data.updated_at || state.data.generated_at || "").slice(0, 16).replace("T", " ");
-      document.getElementById("syncMeta").innerHTML = `آخر تحديث: <bdi dir="ltr">${esc(ts || "الآن")}</bdi> · تصفية تلقائية للمنتهي · مفتوح 100%`;
+      const cnt = (state.data.stats && state.data.stats.active) || state.data.count || 0;
+      document.getElementById("syncMeta").innerHTML = `آخر تحديث: <bdi dir="ltr">${esc(ts || "الآن")}</bdi> · <b>${cnt} عرض نشط</b> · مفتوح 100%`;
       populateCompanyFilter();
       render();
       if (force) showToast("✅ تم تحديث العروض والملفات");
     } catch (_e) {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) { state.data = JSON.parse(cached); populateCompanyFilter(); }
       document.getElementById("syncMeta").textContent = "وضع عدم الاتصال (النسخة المحفوظة)";
       render();
     }

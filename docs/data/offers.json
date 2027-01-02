@@ -2,8 +2,8 @@
   "version": "9.0.0",
   "portal_version": "8.0.0",
   "portal_edition": "v9.0 PRO (v34.9 SOVEREIGN)",
-  "build_epoch": 1798826839,
-  "offers_hash": "b2c0cc3d8d56d093",
+  "build_epoch": 1798899001,
+  "offers_hash": "7a9577715ccd5c16",
   "v8_features": [
     "hotel_grouped_excel_view",
     "auto_expiry_archive",
@@ -13,8 +13,8 @@
     "brochure_pdf_viewer",
     "zero_cache_live_sync"
   ],
-  "generated_at": "2027-01-01T18:07:19.250967+00:00",
-  "updated_at": "2027-01-01T18:07:19.250967+00:00",
+  "generated_at": "2027-01-02T14:10:01.635700+00:00",
+  "updated_at": "2027-01-02T14:10:01.635700+00:00",
   "zero_masking": true,
   "zero_pin": true,
   "real_group_offers_only": true,
@@ -25,17 +25,17 @@
     "pdf_mobile": "exports/ADHAM-Catalog-Mobile.pdf"
   },
   "stats": {
-    "total": 26,
-    "active": 26,
+    "total": 27,
+    "active": 27,
     "expired": 0,
-    "makkah": 22,
+    "makkah": 23,
     "madinah": 4,
-    "companies": 13,
-    "hotels_grouped": 23,
+    "companies": 14,
+    "hotels_grouped": 24,
     "min_price_sar": 65.0,
-    "with_images": 23
+    "with_images": 24
   },
-  "count": 26,
+  "count": 27,
   "offers": [
     {
       "id": "AD-001",
@@ -2145,6 +2145,118 @@
       "price_history": [],
       "created_at": "2027-01-01T17:45:05.404257+00:00",
       "updated_at": "2027-01-01T17:57:01.007779+00:00"
+    },
+    {
+      "id": "AD-028",
+      "seq": 28,
+      "offer_type": "hotel",
+      "status": "active",
+      "is_expired": false,
+      "title_ar": "فندق الماسة بدر – مكة المكرمة (عرض شهر رمضان)",
+      "hotel_canonical": "فندق الماسة بدر (Al Masa Badr Hotel)",
+      "company_name": "فندق الماسة بدر (Al Masa Badr Hotel)",
+      "trust_grade": "B",
+      "supplier_trust_grade": "B",
+      "arbitrage_signal": "INSUFFICIENT_PEERS",
+      "wa_me": "",
+      "city_dest": "مكة المكرمة",
+      "hotel_zone": "شارع إبراهيم الخليل",
+      "haram_distance_m": 600,
+      "stars": 3.0,
+      "season_tag": "رمضان 1448هـ / 2027",
+      "date_from": "",
+      "date_to": "",
+      "nights": 0,
+      "seats_or_rooms": "عرض شهر رمضان",
+      "price_amount": 480.0,
+      "price_currency": "SAR",
+      "price_note": "1–20 رمضان: 480 ريال · العشرة الأواخر: 12,200 ريال",
+      "phone": "",
+      "enrichment_note": "حسب الإعلان: فندق الماسة بدر (AL MASA BADR HOTEL) تصنيف 3 نجوم في شارع إبراهيم الخليل، يبعد حوالي 600 متر عن الحرم وأقل من 10 دقائق مشيًا · أسعار رمضان 2027: من 1 حتى 20 رمضان 480 ريالًا والعشرة الأواخر 12,200 ريال · الإعلان يطلب التواصل الخاص ولا يحمل رقم هاتف",
+      "image_webp_mobile": "media/AD-028-mob.webp",
+      "image_webp_hd": "media/AD-028-hd.webp",
+      "portal_url": "https://hafizbasem.github.io/adham-ai-offers/#AD-028",
+      "brochure_pdf_url": "",
+      "pdf_internal_url": "exports/AD-028.pdf",
+      "pdf_client_url": "exports/AD-028-client.pdf",
+      "arbitrage": {
+        "ok": true,
+        "verdict": "INSUFFICIENT_PEERS",
+        "price_sar": 480.0,
+        "samples": 1,
+        "badge_ar": ""
+      },
+      "sub_items": [
+        {
+          "id": 737,
+          "offer_id": "AD-028",
+          "label": "من 1 رمضان حتى 20 رمضان",
+          "origin": "",
+          "destination": "مكة المكرمة",
+          "return_route": "",
+          "date_from": "",
+          "date_to": "",
+          "nights": 0,
+          "availability": "متاح",
+          "quantity": 0,
+          "price_amount": 480.0,
+          "price_currency": "SAR",
+          "notes": "حسب الإعلان"
+        },
+        {
+          "id": 738,
+          "offer_id": "AD-028",
+          "label": "العشرة الأواخر من رمضان",
+          "origin": "",
+          "destination": "مكة المكرمة",
+          "return_route": "",
+          "date_from": "",
+          "date_to": "",
+          "nights": 0,
+          "availability": "متاح",
+          "quantity": 0,
+          "price_amount": 12200.0,
+          "price_currency": "SAR",
+          "notes": "حسب الإعلان"
+        }
+      ],
+      "items": [
+        {
+          "id": 737,
+          "offer_id": "AD-028",
+          "label": "من 1 رمضان حتى 20 رمضان",
+          "origin": "",
+          "destination": "مكة المكرمة",
+          "return_route": "",
+          "date_from": "",
+          "date_to": "",
+          "nights": 0,
+          "availability": "متاح",
+          "quantity": 0,
+          "price_amount": 480.0,
+          "price_currency": "SAR",
+          "notes": "حسب الإعلان"
+        },
+        {
+          "id": 738,
+          "offer_id": "AD-028",
+          "label": "العشرة الأواخر من رمضان",
+          "origin": "",
+          "destination": "مكة المكرمة",
+          "return_route": "",
+          "date_from": "",
+          "date_to": "",
+          "nights": 0,
+          "availability": "متاح",
+          "quantity": 0,
+          "price_amount": 12200.0,
+          "price_currency": "SAR",
+          "notes": "حسب الإعلان"
+        }
+      ],
+      "price_history": [],
+      "created_at": "2027-01-02T14:09:56.548943+00:00",
+      "updated_at": "2027-01-02T14:09:56.548943+00:00"
     }
   ],
   "companies": [
@@ -2301,6 +2413,16 @@
       "notes": "شركة خدمات فندقية تركية بإدارة علي توران متخصصة في عروض فنادق مكة المكرمة",
       "trust_score": 70.0,
       "trust_grade": "A",
+      "offers_count": 1
+    },
+    {
+      "id": 14,
+      "name": "فندق الماسة بدر (Al Masa Badr Hotel)",
+      "phones": [],
+      "city": "مكة المكرمة",
+      "notes": "حسب الإعلان: فندق الماسة بدر (AL MASA BADR HOTEL) تصنيف 3 نجوم في شارع إبراهيم الخليل، يبعد حوالي 600 متر عن الحرم وأقل من 10 دقائق مشيًا · أسعار رمضان 2027: من 1 حتى 20 رمضان 480 ريالًا والعشرة الأواخر 12,200 ريال · الإعلان يطلب التواصل الخاص ولا يحمل رقم هاتف",
+      "trust_score": 50.0,
+      "trust_grade": "B",
       "offers_count": 1
     }
   ],
@@ -2697,6 +2819,22 @@
           "price_currency": "SAR",
           "phone": "+90 536 436 36 16",
           "season_tag": "يناير 2027"
+        }
+      ]
+    },
+    {
+      "hotel": "فندق الماسة بدر (Al Masa Badr Hotel)",
+      "offers_count": 1,
+      "min_price": 480.0,
+      "offers": [
+        {
+          "offer_id": "AD-028",
+          "company_name": "فندق الماسة بدر (Al Masa Badr Hotel)",
+          "city_dest": "مكة المكرمة",
+          "price_amount": 480.0,
+          "price_currency": "SAR",
+          "phone": "",
+          "season_tag": "رمضان 1448هـ / 2027"
         }
       ]
     }
